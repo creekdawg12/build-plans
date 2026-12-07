@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Build Plans</title>
+<meta name="description" content="Build plans and project ideas from the CW Shop and Fabrication Lab, with the PDFs.">
+<meta property="og:title" content="Build Plans">
+<meta property="og:description" content="Build plans and project ideas from the CW Shop and Fabrication Lab, with the PDFs.">
+<meta property="og:type" content="website">
+<meta name="apple-mobile-web-app-title" content="Build Plans">
+<meta name="theme-color" content="#112b49">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23112b49'/%3E%3Crect x='5' y='5' width='22' height='11' fill='%23235b98'/%3E%3Crect x='5' y='19' width='16' height='3.5' fill='%23fff'/%3E%3Crect x='5' y='24.5' width='9' height='2.5' fill='%2355d97a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fira-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Type: Anton and Fira Sans, the two faces on the newer plan covers. Both are served from this site. */
+  @font-face { font-family: "Anton"; font-weight: 400; font-style: normal; font-display: swap;
+    src: url("fonts/anton-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Fira Sans"; font-weight: 400; font-style: normal; font-display: swap;
+    src: url("fonts/fira-sans-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Fira Sans"; font-weight: 500; font-style: normal; font-display: swap;
+    src: url("fonts/fira-sans-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Fira Sans"; font-weight: 600; font-style: normal; font-display: swap;
+    src: url("fonts/fira-sans-latin-600-normal.woff2") format("woff2"); }
+
+  :root {
+    /* Color: the build plan series palette (Build Plans/_Style Guide.md). */
+    --navy: #112b49;        /* cover bands and the nameplate */
+    --deep: #0a1b2e;        /* behind photos; the dark ground */
+    --blue: #235b98;        /* Plan ready, links */
+    --chip: #1f456e;        /* spec chips on navy */
+    --amber: #f4b800;       /* the series line, In build */
+    --green: #55d97a;       /* rev lines, Done */
+    --on-navy: #ffffff;
+    --on-navy-soft: #c7d5e4;
+
+    --ground: #eaf1f8;      /* page */
+    --paper: #ffffff;       /* card footers, fields, undrawn cards */
+    --line: #b8c9da;
+    --ink: #1e2833;
+    --muted: #4d5c70;
+    --link: #235b98;
+    --card-edge: #112b49;
+
+    --display: "Anton", "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", Impact, sans-serif;
+    --text: "Fira Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0a1b2e;
+      --paper: #0f2540;
+      --line: #2b4565;
+      --ink: #e9eff6;
+      --muted: #a3b5c9;
+      --link: #8fbcee;
+      --card-edge: #2b4565;
+      color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html:has(dialog[open]) { overflow: hidden; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.5 var(--text); }
+  button, input, select { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+  /* Nameplate: set like a plan cover. Series line, title, one line of count, green rule. */
+  .nameplate { background: var(--navy); color: var(--on-navy); border-bottom: 3px solid var(--green); padding-top: max(20px, env(safe-area-inset-top)); }
+  .nameplate .wrap { padding-top: 6px; padding-bottom: 18px; }
+  .series { margin: 0; font: 600 .75rem/1.2 var(--text); letter-spacing: .09em; text-transform: uppercase; color: var(--amber); }
+  .nameplate h1 { margin: 6px 0 0; font: 400 clamp(3.25rem, 17.5vw, 7rem)/.95 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+  .tally { margin: 12px 0 0; max-width: 40rem; color: var(--on-navy-soft); font-size: .9375rem; line-height: 1.45; }
+
+  /* Find */
+  .find { padding-top: 16px; padding-bottom: 4px; }
+  .find-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .field { height: 46px; width: 100%; padding: 0 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-size: 1rem; }
+  .field::placeholder { color: var(--muted); opacity: 1; }
+  select.field { max-width: 11.5rem; padding-right: 8px; }
+  .chips { display: flex; gap: 8px; margin: 10px -16px 0; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; list-style: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px; white-space: nowrap;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font: 500 .9375rem/1 var(--text); cursor: pointer; }
+  .chip-btn .n { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .chip-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--on-navy); }
+  .chip-btn[aria-pressed="true"] .n { color: var(--on-navy-soft); }
+  @media (prefers-color-scheme: dark) {
+    .chip-btn[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); }
+  }
+  .showing { margin: 6px 0 0; font-size: .8125rem; color: var(--muted); }
+  .showing:empty { display: none; }
+
+  /* The rack */
+  .shelf { padding-top: 8px; padding-bottom: 8px; }
+  .shelf h2 { margin: 22px 0 2px; font: 400 1.75rem/1.05 var(--display); letter-spacing: .015em; text-transform: uppercase; }
+  .shelf .about { margin: 0 0 12px; max-width: 40rem; font-size: .875rem; line-height: 1.45; color: var(--muted); }
+  .rack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .rack > li { display: flex; min-width: 0; }
+  @media (min-width: 600px) { .rack { grid-template-columns: repeat(auto-fill, minmax(208px, 1fr)); gap: 16px; } }
+
+  /* A card is a small cover: photo, navy band, white title, green rev line. */
+  .card { display: flex; flex-direction: column; width: 100%; min-width: 0; overflow: hidden;
+    background: var(--navy); color: var(--on-navy); border: 1px solid var(--card-edge); border-radius: 4px; }
+  .card .open { display: flex; flex-direction: column; flex: 1; width: 100%; margin: 0; padding: 0; border: 0; background: none;
+    color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+  .card .open:focus-visible { outline-offset: -3px; }
+  .photo { position: relative; aspect-ratio: 4 / 3; width: 100%; background: var(--deep); }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .flag { position: absolute; left: 8px; top: 8px; padding: 4px 7px; background: var(--deep); color: var(--on-navy);
+    border: 1px solid rgba(255, 255, 255, .28); border-radius: 3px; font: 500 .75rem/1.1 var(--text); }
+  /* No picture yet: the dashed frame the plan template uses for a missing photo. */
+  .blank { display: grid; place-items: center; padding: 10px; }
+  .blank span { display: grid; place-items: center; width: 100%; height: 100%; padding: 8px; text-align: center;
+    border: 1.5px dashed rgba(255, 255, 255, .42); border-radius: 3px; color: var(--on-navy-soft); font: 500 .8125rem/1.25 var(--text); }
+  .band { display: flex; flex-direction: column; flex: 1; padding: 10px 10px 12px; }
+  .band h3 { margin: 0; font: 400 1.3125rem/1.06 var(--display); letter-spacing: .015em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .band .subject { margin: 6px 0 0; font-size: .8125rem; line-height: 1.35; color: var(--on-navy-soft); }
+  .band .rev { margin: auto 0 0; padding-top: 8px; font: 600 .6875rem/1.25 var(--text); letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 0 4px 0 8px;
+    background: var(--paper); color: var(--ink); border-top: 1px solid var(--card-edge); }
+  .more { min-height: 44px; margin: 0; padding: 0 8px; background: none; border: 0; border-radius: 4px; cursor: pointer;
+    font: 500 .8125rem/1 var(--text); color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Nothing drawn yet: paper, dashed, no navy. */
+  .card.undrawn { background: var(--paper); color: var(--ink); border: 1.5px dashed var(--line); }
+  .card.undrawn .band .subject, .card.undrawn .band .rev { color: var(--muted); }
+  .card.undrawn .foot { border-top: 1.5px dashed var(--line); }
+
+  /* Status: always a word, with a color behind it. */
+  .status { display: inline-flex; align-items: center; min-height: 24px; padding: 0 7px; border-radius: 3px; white-space: nowrap;
+    font: 600 .75rem/1 var(--text); border: 1px solid transparent; }
+  .status.plan { background: var(--blue); color: #fff; }
+  .status.build { background: var(--amber); color: #1e2833; }
+  .status.done { background: var(--green); color: #1e2833; }
+  .status.idea { border: 1px dashed currentColor; color: var(--muted); }
+
+  .none { margin: 28px 0; }
+  .none p { margin: 0 0 12px; }
+  .plain-btn { min-height: 44px; padding: 0 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; font-weight: 500; cursor: pointer; }
+
+  .colophon { margin-top: 28px; padding-top: 16px; padding-bottom: max(28px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: .875rem; line-height: 1.5; color: var(--muted); }
+  .colophon p { margin: 0 0 8px; max-width: 40rem; }
+  .colophon a { color: var(--link); font-weight: 500; text-underline-offset: 3px; }
+
+  /* The sheet: one plan, opened up. From the bottom on a phone, centered on a wide screen. */
+  dialog.sheet { width: 100%; max-width: 100%; max-height: 92vh; max-height: 92dvh; margin: auto 0 0; padding: 0; overflow: auto;
+    background: var(--navy); color: var(--on-navy); border: 0; border-radius: 10px 10px 0 0; overscroll-behavior: contain; }
+  dialog.sheet::backdrop { background: rgba(6, 16, 28, .66); }
+  dialog.sheet[open] { animation: rise .22s ease-out; }
+  @keyframes rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @media (min-width: 720px) {
+    dialog.sheet { width: 38rem; max-height: 88vh; margin: auto; border-radius: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { dialog.sheet[open] { animation: none; } }
+  .sheet .photo { aspect-ratio: 16 / 9; }
+  .sheet-top { position: sticky; top: 0; z-index: 1; display: flex; justify-content: flex-end; height: 0; }
+  .close { margin: 8px; min-width: 44px; height: 44px; padding: 0 12px; background: var(--deep); color: var(--on-navy);
+    border: 1px solid rgba(255, 255, 255, .28); border-radius: 6px; font-weight: 500; cursor: pointer; }
+  .sheet-body { padding: 16px 16px max(22px, env(safe-area-inset-bottom)); }
+  .sheet-body.plain { padding-top: 64px; }      /* no photo: leave room for the Close button */
+  .sheet-body h2 { margin: 0; font: 400 2.25rem/1.02 var(--display); letter-spacing: .012em; text-transform: uppercase; }
+  .sheet-body .subject { margin: 8px 0 0; font-size: 1.0625rem; line-height: 1.35; color: var(--on-navy-soft); }
+  .sheet-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 0; }
+  .sheet-meta .rev { font: 600 .75rem/1.25 var(--text); letter-spacing: .05em; text-transform: uppercase; color: var(--green); }
+  .sheet-meta .kind { font-size: .8125rem; color: var(--on-navy-soft); }
+  .sheet-meta .status.idea { color: var(--on-navy-soft); }
+  .sheet-body .blurb { margin: 14px 0 0; max-width: 34rem; line-height: 1.55; }
+  .specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .specs li { padding: 6px 9px; background: var(--chip); border-radius: 4px; font-size: .875rem; line-height: 1.2; }
+  .files { display: grid; gap: 8px; margin: 18px 0 0; }
+  .file { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 9px 12px;
+    background: #fff; color: #1e2833; border-radius: 6px; text-decoration: none; }
+  .file b { display: block; font-weight: 600; line-height: 1.25; }
+  .file small { display: block; margin-top: 2px; font-size: .8125rem; color: #4d5c70; font-variant-numeric: tabular-nums; }
+  .file .go { flex: none; padding: 8px 10px; background: var(--navy); color: #fff; border-radius: 4px; font: 600 .875rem/1 var(--text); }
+  .hold { margin: 18px 0 0; padding: 10px 12px; max-width: 34rem; border: 1.5px dashed rgba(255, 255, 255, .42); border-radius: 4px; color: var(--on-navy-soft); line-height: 1.45; }
+  .links { margin: 14px 0 0; padding: 0; list-style: none; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 500; text-underline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header class="nameplate">
+  <div class="wrap">
+    <p class="series">CW Shop and Fabrication Lab</p>
+    <h1>Build Plans</h1>
+    <p class="tally" id="tally">Every plan and idea from the shop, in one place.</p>
+  </div>
+</header>
+
+<div class="wrap find" role="search" aria-label="Find a plan">
+  <div class="find-row">
+    <input class="field" id="q" type="search" placeholder="Search plans" aria-label="Search plans" autocomplete="off" enterkeyhint="search">
+    <select class="field" id="group" aria-label="Kind of project">
+      <option value="all">All kinds</option>
+    </select>
+  </div>
+  <ul class="chips" id="statuses" aria-label="Status"></ul>
+  <p class="showing" id="showing" aria-live="polite"></p>
+</div>
+
+<main class="wrap shelf">
+  <noscript><p>Turn on JavaScript to see the plans.</p></noscript>
+
+  <section id="sec-open" aria-label="Plans to open">
+    <ul class="rack" id="rack-open"></ul>
+  </section>
+
+  <section id="sec-wait" hidden>
+    <h2>Plans without a PDF here</h2>
+    <p class="about">These are written. The file is private, on hold, or not in the Build Plans folder yet.</p>
+    <ul class="rack" id="rack-wait"></ul>
+  </section>
+
+  <section id="sec-loose" hidden>
+    <h2>Builds and ideas</h2>
+    <p class="about">Nothing drawn up for these yet.</p>
+    <ul class="rack" id="rack-loose"></ul>
+  </section>
+
+  <div class="none" id="none" hidden>
+    <p id="none-text">Nothing matches that.</p>
+    <button class="plain-btn" id="clear" type="button">Show every plan</button>
+  </div>
+
+  <footer class="colophon">
+    <p>Personal shop plans, shared as they are. Check every dimension against your own parts, and read each plan's safety pages before you build.</p>
+    <p><a href="https://creekdawg12.github.io/">All apps</a> &nbsp;|&nbsp; <a href="https://github.com/creekdawg12/build-plans#adding-a-plan">How to add a plan</a> <span id="updated"></span></p>
+  </footer>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-top"><button class="close" id="sheet-close" type="button">Close</button></div>
+  <div id="sheet-photo"></div>
+  <div class="sheet-body" id="sheet-body"></div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  var STATUS = { build: "In build", plan: "Plan ready", idea: "Idea", done: "Done" };
+  var STATUS_ORDER = ["build", "plan", "idea", "done"];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  var state = { status: "all", group: "all", q: "" };
+  var plans = [], groups = {}, byId = {};
+
+  var $ = function (id) { return document.getElementById(id); };
+  var sheet = $("sheet");
+
+  // el("p", { class: "x" }, "text" or [children]). Text only: nothing from the list is read as markup.
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (attrs[k] === false || attrs[k] == null) return;
+      node.setAttribute(k, attrs[k] === true ? "" : attrs[k]);
+    });
+    if (kids != null) (Array.isArray(kids) ? kids : [kids]).forEach(function (kid) {
+      if (kid == null || kid === false) return;
+      node.appendChild(typeof kid === "string" ? document.createTextNode(kid) : kid);
+    });
+    return node;
+  }
+
+  function monthYear(date) {
+    var m = /^(\d{4})-(\d{2})/.exec(date || "");
+    return m ? MONTHS[Number(m[2]) - 1] + " " + m[1] : "";
+  }
+  function files(p) { return Array.isArray(p.files) ? p.files : []; }
+  function pageCount(p) { return files(p).length ? files(p)[0].pages : p.pages; }
+  function revLine(p, withPages) {
+    var pages = withPages ? pageCount(p) : 0;
+    return [p.rev, monthYear(p.date), pages ? pages + " pages" : ""].filter(Boolean).join(" | ");
+  }
+  function fileMeta(f) {
+    return [f.pages ? f.pages + " pages" : "", f.mb != null ? f.mb + " MB" : ""].filter(Boolean).join(" | ");
+  }
+  // Where a plan sits: open (has a PDF here), wait (written, no PDF here), loose (nothing drawn yet).
+  function shelf(p) { return files(p).length ? "open" : (p.hold ? "wait" : "loose"); }
+  function blankNote(p) {
+    if (p.coverNote) return p.coverNote;
+    return "No cover image";
+  }
+
+  function photo(p, big) {
+    if (p.cover) {
+      var box = el("div", { class: "photo" }, el("img", {
+        src: p.cover, alt: "", width: "960", height: "720", decoding: "async", loading: big ? false : "lazy"
+      }));
+      if (!big && shelf(p) === "wait") box.appendChild(el("span", { class: "flag" }, "No PDF yet"));
+      return box;
+    }
+    return el("div", { class: "photo blank" }, el("span", null, blankNote(p)));
+  }
+
+  function card(p) {
+    var list = files(p);
+    var inner = [shelf(p) === "loose" ? null : photo(p, false), el("div", { class: "band" }, [
+      el("h3", null, p.title),
+      p.subject ? el("p", { class: "subject" }, p.subject) : null,
+      revLine(p) ? el("p", { class: "rev" }, revLine(p)) : null
+    ])];
+    var open = list.length
+      ? el("a", { class: "open", href: list[0].href, target: "_blank", rel: "noopener",
+          "aria-label": p.title + ": open the PDF, " + list[0].label }, inner)
+      : el("button", { class: "open", type: "button", "aria-label": p.title + ": details" }, inner);
+    var moreText = list.length > 1 ? list.length + " files" : "Details";
+    var more = el("button", { class: "more", type: "button", "aria-label": moreText + ", " + p.title }, moreText);
+    if (!list.length) open.addEventListener("click", function () { show(p); });
+    more.addEventListener("click", function () { show(p); });
+    return el("li", null, el("article", { class: "card" + (shelf(p) === "loose" ? " undrawn" : "") }, [
+      open,
+      el("div", { class: "foot" }, [el("span", { class: "status " + p.status }, STATUS[p.status] || p.status), more])
+    ]));
+  }
+
+  function show(p) {
+    var list = files(p);
+    var body = $("sheet-body"), top = $("sheet-photo");
+    top.textContent = ""; body.textContent = "";
+    if (p.cover) top.appendChild(photo(p, true));
+    body.className = "sheet-body" + (p.cover ? "" : " plain");
+    body.appendChild(el("h2", { id: "sheet-title" }, p.title));
+    if (p.subject) body.appendChild(el("p", { class: "subject" }, p.subject));
+    body.appendChild(el("div", { class: "sheet-meta" }, [
+      el("span", { class: "status " + p.status }, STATUS[p.status] || p.status),
+      revLine(p, true) ? el("span", { class: "rev" }, revLine(p, true)) : null,
+      groups[p.group] ? el("span", { class: "kind" }, groups[p.group]) : null
+    ]));
+    if (p.blurb) body.appendChild(el("p", { class: "blurb" }, p.blurb));
+    if (Array.isArray(p.specs) && p.specs.length) {
+      body.appendChild(el("ul", { class: "specs" }, p.specs.map(function (s) { return el("li", null, s); })));
+    }
+    if (list.length) {
+      body.appendChild(el("div", { class: "files" }, list.map(function (f) {
+        return el("a", { class: "file", href: f.href, target: "_blank", rel: "noopener" }, [
+          el("span", null, [el("b", null, f.label), el("small", null, fileMeta(f))]),
+          el("span", { class: "go" }, "Open PDF")
+        ]);
+      })));
+    }
+    if (p.hold) body.appendChild(el("p", { class: "hold" }, p.hold));
+    if (Array.isArray(p.links) && p.links.length) {
+      body.appendChild(el("ul", { class: "links" }, p.links.map(function (l) {
+        return el("li", null, el("a", { href: l.href, target: "_blank", rel: "noopener" }, l.label));
+      })));
+    }
+    if (!sheet.open) sheet.showModal();
+    sheet.scrollTop = 0;
+    try { history.replaceState(null, "", "#" + p.id); } catch (e) { /* no history here: the sheet still opens */ }
+  }
+
+  function hideSheet() { if (sheet.open) sheet.close(); }
+  $("sheet-close").addEventListener("click", hideSheet);
+  sheet.addEventListener("click", function (ev) { if (ev.target === sheet) hideSheet(); });   // a tap on the backdrop
+  sheet.addEventListener("close", function () {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* fine */ }
+  });
+
+  function matches(p) {
+    if (state.status !== "all" && p.status !== state.status) return false;
+    if (state.group !== "all" && p.group !== state.group) return false;
+    if (!state.q) return true;
+    var hay = [p.title, p.subject, p.blurb, (p.specs || []).join(" "), groups[p.group], STATUS[p.status], p.rev, p.hold]
+      .filter(Boolean).join(" ").toLowerCase();
+    return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(function (word) { return hay.indexOf(word) !== -1; });
+  }
+
+  function byNewest(a, b) { return (b.date || "").localeCompare(a.date || "") || a.title.localeCompare(b.title); }
+  function byStatus(a, b) {
+    return STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) || a.title.localeCompare(b.title);
+  }
+
+  function draw() {
+    var shown = plans.filter(matches);
+    var racks = { open: [], wait: [], loose: [] };
+    shown.forEach(function (p) { racks[shelf(p)].push(p); });
+    racks.open.sort(byNewest); racks.wait.sort(byNewest); racks.loose.sort(byStatus);
+    ["open", "wait", "loose"].forEach(function (key) {
+      var rack = $("rack-" + key);
+      rack.textContent = "";
+      racks[key].forEach(function (p) { rack.appendChild(card(p)); });
+      $("sec-" + key).hidden = !racks[key].length;
+    });
+    var filtered = state.status !== "all" || state.group !== "all" || !!state.q;
+    $("none").hidden = shown.length > 0;
+    $("showing").textContent = filtered ? "Showing " + shown.length + " of " + plans.length : "";
+    Array.prototype.forEach.call($("statuses").querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.status === state.status));
+    });
+  }
+
+  function count(n, one, many) { return n + " " + (n === 1 ? one : many); }
+
+  function start(data) {
+    plans = Array.isArray(data.plans) ? data.plans.filter(function (p) { return p && p.id && p.title; }) : [];
+    (data.groups || []).forEach(function (g) { groups[g.id] = g.name; });
+    plans.forEach(function (p) { byId[p.id] = p; if (!STATUS[p.status]) p.status = "idea"; });
+
+    var tally = { open: 0, wait: 0, loose: 0 };
+    plans.forEach(function (p) { tally[shelf(p)]++; });
+    $("tally").textContent = [
+      count(tally.open, "plan", "plans") + " to open",
+      tally.wait ? tally.wait + " more written" : "",
+      tally.loose ? count(tally.loose, "build or idea", "builds and ideas") + " on the list" : ""
+    ].filter(Boolean).join(", ") + ".";
+
+    var sel = $("group");
+    (data.groups || []).forEach(function (g) {
+      if (plans.some(function (p) { return p.group === g.id; })) sel.appendChild(el("option", { value: g.id }, g.name));
+    });
+    sel.addEventListener("change", function () { state.group = sel.value; draw(); });
+
+    var bar = $("statuses");
+    [["all", "All", plans.length]].concat(STATUS_ORDER.map(function (s) {
+      return [s, STATUS[s], plans.filter(function (p) { return p.status === s; }).length];
+    })).forEach(function (row) {
+      if (!row[2]) return;                 // a status nothing uses yet stays off the bar
+      var b = el("button", { class: "chip-btn", type: "button", "data-status": row[0], "aria-pressed": "false" },
+        [row[1], el("span", { class: "n" }, String(row[2]))]);
+      b.addEventListener("click", function () { state.status = row[0]; draw(); });
+      bar.appendChild(el("li", null, b));
+    });
+
+    var q = $("q");
+    q.addEventListener("input", function () { state.q = q.value.trim(); draw(); });
+    $("clear").addEventListener("click", function () {
+      state = { status: "all", group: "all", q: "" }; q.value = ""; sel.value = "all"; draw();
+    });
+
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(data.updated || "");
+    if (m) $("updated").textContent = " |  Updated " + MONTHS[Number(m[2]) - 1] + " " + Number(m[3]) + ", " + m[1];
+
+    draw();
+    var wanted = decodeURIComponent(location.hash.slice(1));
+    if (wanted && byId[wanted]) show(byId[wanted]);
+  }
+
+  function failed() {
+    $("sec-open").hidden = true;
+    $("none-text").textContent = "The plan list did not load. Check the connection, then load it again.";
+    $("clear").textContent = "Load it again";
+    $("clear").addEventListener("click", function () { location.reload(); });
+    $("none").hidden = false;
+  }
+
+  if (!window.fetch) { failed(); return; }
+  fetch("plans.json", { cache: "no-cache" })
+    .then(function (res) { if (!res.ok) throw new Error("plans.json answered " + res.status); return res.json(); })
+    .then(start, failed);
+})();
+</script>
+</body>
+</html>

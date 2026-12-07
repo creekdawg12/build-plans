@@ -1,0 +1,393 @@
+{
+  "updated": "2026-12-06",
+  "groups": [
+    { "id": "sound", "name": "Sound and music" },
+    { "id": "shop", "name": "Shop and tools" },
+    { "id": "land", "name": "Land and water" },
+    { "id": "outdoors", "name": "Outdoors" },
+    { "id": "art", "name": "Wall art" }
+  ],
+  "plans": [
+    {
+      "id": "the-kudzu",
+      "title": "The Kudzu",
+      "subject": "Off grid SDR cyberdeck",
+      "blurb": "A receive-only field terminal built around a Pelican 1450, a 7 in touchscreen and a Raspberry Pi 3: SDR from HF to 1.7 GHz, GPS time, an offline library, and a printed chassis that lifts out of the case with no holes drilled.",
+      "group": "outdoors",
+      "status": "plan",
+      "rev": "Rev D",
+      "date": "2026-11-24",
+      "cover": "covers/the-kudzu.jpg",
+      "specs": ["Pelican 1450", "Raspberry Pi 3B", "HF to 1.7 GHz, receive only", "74 Wh, 6 to 9 hours"],
+      "files": [
+        { "label": "Build manual, Rev D", "href": "pdf/the-kudzu-rev-d.pdf", "pages": 54, "mb": 3.7 }
+      ],
+      "hold": "The Rev C build plan, with the CAD source embedded, is not posted yet."
+    },
+    {
+      "id": "the-black-creek",
+      "title": "The Black Creek",
+      "subject": "16 ft cedar strip canoe",
+      "blurb": "Drawn for a 4 x 4 CNC router, strongback to varnish, with offsets, cut files and checked numbers. An original design that has not been built yet.",
+      "group": "outdoors",
+      "status": "plan",
+      "rev": "Rev A",
+      "date": "2026-11-22",
+      "cover": "covers/the-black-creek.jpg",
+      "specs": ["16 ft 0 in long", "35 in beam", "65 lb, budgeted", "143 to 224 hours", "$2,076 to $3,729"],
+      "files": [
+        { "label": "Build plan, Rev A", "href": "pdf/the-black-creek-rev-a.pdf", "pages": 59, "mb": 3.9 }
+      ]
+    },
+    {
+      "id": "the-thumper",
+      "title": "The Thumper",
+      "subject": "Hydraulic ram pump and elevated storage",
+      "blurb": "A shop built 1-1/4 in hydraulic ram lifts well water with no power into a 275 gallon tote on a movable timber stand. Gravity then waters the garden by furrow, drip or hose. Rev B is a buy list: every part has a store, a part number and a price.",
+      "group": "land",
+      "status": "plan",
+      "rev": "Rev B",
+      "date": "2026-11-22",
+      "cover": "covers/the-thumper.jpg",
+      "specs": ["0.7 to 1.0 gal/min", "275 gal tote", "Up to 0.20 acre", "About $2,450"],
+      "files": [
+        { "label": "Build plan, Rev B", "href": "pdf/the-thumper-rev-b.pdf", "pages": 43, "mb": 2.7 }
+      ]
+    },
+    {
+      "id": "homemade-sawmill-guide",
+      "title": "Homemade Sawmill Guide",
+      "subject": "Chainsaw mill to band mill",
+      "blurb": "Seven ways to mill a log, from a guide board to a DIY band mill, with an in-place setup for slabbing a downed log where it lies, drying, and what every thickness is for.",
+      "group": "shop",
+      "status": "plan",
+      "rev": "Rev A",
+      "date": "2026-11-21",
+      "cover": "covers/homemade-sawmill-guide.jpg",
+      "specs": ["7 ways to mill", "In-place slabbing", "Drying and slab uses"],
+      "files": [
+        { "label": "Guide, Rev A", "href": "pdf/homemade-sawmill-guide-rev-a.pdf", "pages": 57, "mb": 4.9 }
+      ]
+    },
+    {
+      "id": "large-aperture-telescope",
+      "title": "Large Aperture DIY Telescope",
+      "subject": "16 in truss Dobsonian, home made mirror",
+      "blurb": "A 16 in f/4.5 truss Dobsonian and ten ways to the glass: a solid blank ground the classic way, a glass tabletop, a plate slumped in a kiln, and fused and honeycomb castings. Every route has its steps, its parts and a maturity label.",
+      "group": "outdoors",
+      "status": "plan",
+      "rev": "Rev B",
+      "date": "2026-11-20",
+      "cover": "covers/large-aperture-telescope.jpg",
+      "specs": ["16 in f/4.5", "72 in focus", "10 mirror routes", "$4,000 to $7,450"],
+      "files": [
+        { "label": "Build guide, Rev B", "href": "pdf/large-aperture-telescope-rev-b.pdf", "pages": 88, "mb": 4.0 }
+      ]
+    },
+    {
+      "id": "farmall-cub",
+      "title": "1956 Farmall Cub",
+      "subject": "Field manual and troubleshooting guide",
+      "blurb": "A symptom finder leads to ten diagnostic charts and nine quick tables. Twenty-four field test cards prove each fault with a test lamp, a meter and a clean jar, and the fixes follow step by step.",
+      "group": "land",
+      "status": "plan",
+      "rev": "Rev B",
+      "date": "2026-11-20",
+      "coverNote": "Cover photo needed",
+      "specs": ["IH C-60 flathead four", "6 V, positive ground", "10 diagnostic charts", "24 field test cards"],
+      "files": [
+        { "label": "Field manual, Rev B", "href": "pdf/farmall-cub-field-manual-rev-b.pdf", "pages": 80, "mb": 0.2 }
+      ]
+    },
+    {
+      "id": "picture-flap",
+      "title": "DIY Picture Flap",
+      "subject": "72 x 48 in kinetic image wall",
+      "blurb": "Twenty-four split-flap modules on a 12 in pitch, each flipping through 20 printed image states with forward-only motion, Hall sensor homing and 24 VDC controls. Rev B re-derives the mechanism from a kinematic model so the geometry closes.",
+      "group": "art",
+      "status": "plan",
+      "rev": "Rev B",
+      "date": "2026-11-17",
+      "cover": "covers/picture-flap.jpg",
+      "specs": ["6 x 4 modules", "11 in square apertures", "20 image states", "GT2 belt drive"],
+      "files": [
+        { "label": "Build package, Rev B", "href": "pdf/picture-flap-rev-b.pdf", "pages": 36, "mb": 4.5 }
+      ]
+    },
+    {
+      "id": "bulldog-beacon",
+      "title": "The Bulldog Beacon",
+      "subject": "Game day sound board for the office wall",
+      "blurb": "Sounds of Starkville, Vol. 02. A backlit, Wi-Fi sound board in two sizes, the 400 mm Beacon and the 240 mm Compact, on one set of electronics and one code base.",
+      "group": "sound",
+      "status": "plan",
+      "rev": "Vol. 02",
+      "date": "2026-10-04",
+      "cover": "covers/bulldog-beacon.jpg",
+      "specs": ["Pi Zero 2 W", "MAX98357A amp", "Bambu A1 and AMS lite", "Two enclosures"],
+      "files": [
+        { "label": "Magazine edition, Vol. 02", "href": "pdf/bulldog-beacon-sounds-of-starkville-vol-02.pdf", "pages": 41, "mb": 0.4 }
+      ]
+    },
+    {
+      "id": "the-precision-cnc-workshop",
+      "title": "The Precision CNC Workshop",
+      "subject": "Desktop CNC field guide",
+      "blurb": "A purchase guide for people who enjoy the mechanism as much as the finished object: machine classes and budgets, a two operation workflow, tolerance stacks, and springs and hardware.",
+      "group": "shop",
+      "status": "plan",
+      "rev": "Vol. 01",
+      "date": "2026-09-06",
+      "cover": "covers/the-precision-cnc-workshop.jpg",
+      "specs": ["Machine choices and budgets", "CAD to finished part", "Prices checked Sept 6, 2026"],
+      "files": [
+        { "label": "Field guide, Vol. 01", "href": "pdf/the-precision-cnc-workshop.pdf", "pages": 28, "mb": 3.3 }
+      ]
+    },
+    {
+      "id": "the-moonshiner",
+      "title": "The Moonshiner",
+      "subject": "Wood to reusable fuel",
+      "blurb": "A three build system at 55 gallon drum scale: a retort that turns firewood and shop scrap into charcoal, a charcoal gasifier that makes engine grade producer gas on demand, and a puck press that turns sawdust into stove fuel.",
+      "group": "land",
+      "status": "plan",
+      "rev": "Rev A",
+      "date": "2026-07-19",
+      "cover": "covers/the-moonshiner.jpg",
+      "specs": ["55 gal drum scale", "Engines from 2 to 20 hp", "Outdoor use only"],
+      "files": [
+        { "label": "Build plan, Rev A", "href": "pdf/the-moonshiner-build-plan-rev-a.pdf", "pages": 22, "mb": 1.0 },
+        { "label": "Fuel atlas and roadmap, Rev B", "href": "pdf/the-moonshiner-fuel-atlas-rev-b.pdf", "pages": 33, "mb": 0.1 }
+      ]
+    },
+    {
+      "id": "field-knife",
+      "title": "Full-Tang Field Knife",
+      "subject": "Ridgeline 4.25, bar stock to sheath",
+      "blurb": "An original working knife pattern: a full exposed tang, layered scales, a high working grind and a molded Kydex sheath, from steel selection through heat treat and sharpening.",
+      "group": "shop",
+      "status": "plan",
+      "rev": "Rev 1",
+      "date": "2026-07-14",
+      "cover": "covers/field-knife.jpg",
+      "specs": ["9.15 in overall", "Full exposed tang", "Kydex sheath"],
+      "files": [
+        { "label": "Build plan, Rev 1", "href": "pdf/field-knife-ridgeline-rev-1.pdf", "pages": 29, "mb": 0.1 }
+      ]
+    },
+    {
+      "id": "the-yazoo",
+      "title": "The Yazoo",
+      "subject": "Delta blues resonator guitar",
+      "blurb": "A 12 fret single cone biscuit resonator for slide and fingerstyle: dimensioned drawings, CNC feeds and speeds, a BOM with suppliers, assembly, finishing and setup.",
+      "group": "sound",
+      "status": "plan",
+      "rev": "Rev A",
+      "date": "2026-07-11",
+      "cover": "covers/the-yazoo.jpg",
+      "specs": ["25 in scale", "9-1/2 in cone", "Mahogany and ebony"],
+      "files": [
+        { "label": "Build plan, Rev A", "href": "pdf/the-yazoo-rev-a.pdf", "pages": 23, "mb": 2.0 }
+      ]
+    },
+    {
+      "id": "artesian-well",
+      "title": "Artesian Well",
+      "subject": "Water energy harness plan",
+      "blurb": "A concept roadmap for a flowing well: about 30 gallons a minute and 3.5 ft of fall. It ranks thermal exchange, a hydraulic ram and pico-hydro, and starts with a pressure and flow test.",
+      "group": "land",
+      "status": "plan",
+      "rev": "Concept",
+      "date": "2026-07-11",
+      "coverNote": "No cover image",
+      "specs": ["30 gal/min", "3.5 ft of fall", "About 20 W, raw"],
+      "files": [
+        { "label": "Concept plan", "href": "pdf/artesian-well-water-energy-plan.pdf", "pages": 16, "mb": 0.1 }
+      ]
+    },
+
+    {
+      "id": "the-white-lightning",
+      "title": "The White Lightning",
+      "subject": "Gas to electric go kart conversion",
+      "blurb": "A 212cc class yard kart converted to a 48 V LiFePO4 drive, with a performance model, four shop drawings, a schematic with pinouts and a commissioning log.",
+      "group": "outdoors",
+      "status": "plan",
+      "rev": "Rev B",
+      "date": "2026-11-18",
+      "pages": 34,
+      "cover": "covers/the-white-lightning.jpg",
+      "specs": ["27 mph", "0 to 20 mph in 9.5 s", "33 to 146 min runtime", "$574 to $626"],
+      "hold": "PDF not posted yet."
+    },
+    {
+      "id": "the-cashbox",
+      "title": "The Cashbox",
+      "subject": "A vintage style radio for one artist",
+      "blurb": "A tabletop radio with one job: play Johnny Cash. Six ivory keys, two brass knobs and a backlit shadow box where the dial used to live. Phase 1 prints on the Bambu A1; phase 2 wraps the same cabinet in walnut.",
+      "group": "sound",
+      "status": "plan",
+      "rev": "Rev B",
+      "date": "2026-11-17",
+      "pages": 30,
+      "cover": "covers/the-cashbox.jpg",
+      "specs": ["250 x 185 x 140 mm", "Pi Zero 2 W", "6 keys", "About $160 in parts"],
+      "hold": "PDF not posted yet."
+    },
+    {
+      "id": "the-cristil-box",
+      "title": "The Cristil Box",
+      "subject": "Raspberry Pi tribute soundboard",
+      "blurb": "One voice, one box, one button away. A 3D printed, battery powered soundboard with twelve call keys, instant local playback, a real speaker and a clean UPS shutdown.",
+      "group": "sound",
+      "status": "plan",
+      "rev": "Rev A",
+      "date": "2026-08-02",
+      "pages": 28,
+      "cover": "covers/the-cristil-box.jpg",
+      "specs": ["Pi Zero 2 W", "12 call keys", "LiFePO4 UPS", "USB-C 5 V"],
+      "hold": "PDF not posted yet."
+    },
+    {
+      "id": "pond-property",
+      "title": "Pond Property",
+      "subject": "Master plan",
+      "blurb": "A new pond, its shoreline and an orchard: water budget, earthwork, permits and phasing.",
+      "group": "land",
+      "status": "plan",
+      "rev": "Rev B",
+      "date": "2026-11-19",
+      "pages": 46,
+      "coverNote": "Private",
+      "hold": "Private. This one stays in the shop folder."
+    },
+    {
+      "id": "otf-knife",
+      "title": "OTF Knife",
+      "subject": "Double action mechanism and handle",
+      "blurb": "A starting design envelope for a double action out-the-front mechanism in a CNC routed aluminum handle. Not a proven print: model it and bench test the mechanism first.",
+      "group": "shop",
+      "status": "plan",
+      "rev": "Rev A",
+      "date": "2026-07-08",
+      "coverNote": "Word file",
+      "hold": "A Word file in the shop folder. Not posted."
+    },
+    {
+      "id": "belt-grinder",
+      "title": "2x72 Belt Grinder",
+      "subject": "Revolution build on a treadmill motor",
+      "blurb": "Building HouseMade's Revolution 2x72 tilting grinder and adapting it to a 2.6 HP treadmill motor. The Pine Belt build supplement covers steel sourcing, welding on a 125 A machine, motor integration and speed control.",
+      "group": "shop",
+      "status": "build",
+      "rev": "Supplement",
+      "date": "2026-11-27",
+      "pages": 16,
+      "coverNote": "Not in the folder",
+      "hold": "The supplement PDF is not in the Build Plans folder yet. The Revolution plans belong to HouseMade and are not posted here.",
+      "links": [
+        { "label": "Revolution plans at HouseMade", "href": "https://housemade.us/products/revolution-diy-2x72-belt-grinder-plans" }
+      ]
+    },
+    {
+      "id": "wall-deck",
+      "title": "Wall Deck No. 1",
+      "subject": "Wall hung belt drive record console",
+      "blurb": "Two oak framed bays that hang like a painting: a belt drive turntable turned on its side, the sleeve you are listening to, a small green scope that follows the music, and built-in speakers.",
+      "group": "sound",
+      "status": "plan",
+      "date": "2026-11-08",
+      "pages": 16,
+      "coverNote": "Not in the folder",
+      "hold": "The PDF is not in the Build Plans folder yet."
+    },
+    {
+      "id": "shadowcraft-01",
+      "title": "Shadowcraft, Issue 01",
+      "subject": "One bulb radial shadow art",
+      "blurb": "A point light above a white board throws every block's shadow outward into a picture. Covers the physics, a worked horse head on a 24 in board with a cut list, bulb choice and a 12 step build.",
+      "group": "art",
+      "status": "plan",
+      "date": "2026-11-01",
+      "pages": 20,
+      "coverNote": "Not in the folder",
+      "hold": "The PDF is not in the Build Plans folder yet."
+    },
+    {
+      "id": "shadowcraft-02",
+      "title": "Shadowcraft, Issue 02",
+      "subject": "Printed shadow art projects",
+      "blurb": "Three 3D printable projects on a 240 mm board: an owl flaring to land, a whitetail buck and a hummingbird, each with pieces at exact heights, a lamp arm and a calibration system.",
+      "group": "art",
+      "status": "plan",
+      "date": "2026-11-01",
+      "pages": 20,
+      "coverNote": "Not in the folder",
+      "hold": "The PDF is not in the Build Plans folder yet."
+    },
+    {
+      "id": "stratocaster-cnc",
+      "title": "Stratocaster on the CNC",
+      "subject": "Solid body electric guitar",
+      "blurb": "An alder body cut in two setups with a flip, a purchased bolt-on neck, SSS wiring and final setup targets.",
+      "group": "sound",
+      "status": "plan",
+      "date": "2026-06-14",
+      "pages": 19,
+      "coverNote": "Not in the folder",
+      "hold": "The PDF is not in the Build Plans folder yet."
+    },
+
+    {
+      "id": "workshop-12x12",
+      "title": "12 x 12 Workshop",
+      "subject": "Outbuilding to a wired, insulated shop",
+      "blurb": "A subpanel and circuits, OSB walls and ceiling, foam board under the metal roof, shop lights, and one wall papered in old quad maps.",
+      "group": "shop",
+      "status": "build"
+    },
+    {
+      "id": "knife-box-insert",
+      "title": "Cigar Box Knife Insert",
+      "subject": "Gridfinity style printed insert",
+      "blurb": "A printed insert that holds a custom fixed blade inside a cigar box.",
+      "group": "shop",
+      "status": "build"
+    },
+    {
+      "id": "keepsake-display",
+      "title": "Masters Keepsake Display",
+      "subject": "Framed shadowbox and putter stand",
+      "blurb": "A dark walnut frame with a green mat and gold trim around tournament keepsakes, plus a printed display for a mini putter.",
+      "group": "art",
+      "status": "build"
+    },
+    {
+      "id": "stacked-portrait",
+      "title": "Stacked Plywood Portrait",
+      "subject": "Wall art from one 4 x 8 sheet",
+      "blurb": "A face sliced into thin stacked layers, 1/8 to 1/4 in stock, and cut on the CNC from one sheet.",
+      "group": "art",
+      "status": "idea",
+      "links": [
+        { "label": "StackCarve app", "href": "https://creekdawg12.github.io/stackcarve/" }
+      ]
+    },
+    {
+      "id": "cabinet-organizers",
+      "title": "Cabinet Organizers",
+      "subject": "Dimension driven printed storage",
+      "blurb": "Parametric 3D printed organizers sized to each cabinet, as easy to set up as picking a size.",
+      "group": "shop",
+      "status": "idea"
+    },
+    {
+      "id": "metal-shop-building",
+      "title": "Metal Shop Building",
+      "subject": "Types, sizes and real costs",
+      "blurb": "Research on building types and sizes for a bigger metal shop, with real cost numbers.",
+      "group": "shop",
+      "status": "idea"
+    }
+  ]
+}
