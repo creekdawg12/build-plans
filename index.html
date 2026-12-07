@@ -440,8 +440,16 @@
     if (m) $("updated").textContent = " |  Updated " + MONTHS[Number(m[2]) - 1] + " " + Number(m[3]) + ", " + m[1];
 
     draw();
-    var wanted = decodeURIComponent(location.hash.slice(1));
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+  }
+
+  // "#the-thumper" on the address opens that plan, on arrival or when the address changes while the page is up.
+  function fromHash() {
+    var wanted = "";
+    try { wanted = decodeURIComponent(location.hash.slice(1)); } catch (e) { /* a mangled address: ignore it */ }
     if (wanted && byId[wanted]) show(byId[wanted]);
+    else hideSheet();
   }
 
   function failed() {
