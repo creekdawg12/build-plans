@@ -289,10 +289,11 @@
     return "No cover image";
   }
 
-  function photo(p, big) {
+  // soon: true for the sheet and the first row or two of the rack, which load right away; the rest wait until scrolled near.
+  function photo(p, big, soon) {
     if (p.cover) {
       var box = el("div", { class: "photo" }, el("img", {
-        src: p.cover, alt: "", width: "960", height: "720", decoding: "async", loading: big ? false : "lazy"
+        src: p.cover, alt: "", width: "960", height: "720", decoding: "async", loading: big || soon ? false : "lazy"
       }));
       if (!big && shelf(p) === "wait") box.appendChild(el("span", { class: "flag" }, "No PDF yet"));
       return box;
@@ -300,9 +301,9 @@
     return el("div", { class: "photo blank" }, el("span", null, blankNote(p)));
   }
 
-  function card(p) {
+  function card(p, soon) {
     var list = files(p);
-    var inner = [shelf(p) === "loose" ? null : photo(p, false), el("div", { class: "band" }, [
+    var inner = [shelf(p) === "loose" ? null : photo(p, false, soon), el("div", { class: "band" }, [
       el("h3", null, p.title),
       p.subject ? el("p", { class: "subject" }, p.subject) : null,
       revLine(p) ? el("p", { class: "rev" }, revLine(p)) : null
@@ -386,7 +387,7 @@
     ["open", "wait", "loose"].forEach(function (key) {
       var rack = $("rack-" + key);
       rack.textContent = "";
-      racks[key].forEach(function (p) { rack.appendChild(card(p)); });
+      racks[key].forEach(function (p, i) { rack.appendChild(card(p, key === "open" && i < 4)); });
       $("sec-" + key).hidden = !racks[key].length;
     });
     var filtered = state.status !== "all" || state.group !== "all" || !!state.q;
